@@ -1,0 +1,5 @@
+# Windows (Windows Authentication & SQL Login - Onerilen)
+pyodbc>=5.0.0
+
+# Mac / Linux Docker (SQL Login kullanilacaksa opsiyonel)
+# pymssql>=2.2.0

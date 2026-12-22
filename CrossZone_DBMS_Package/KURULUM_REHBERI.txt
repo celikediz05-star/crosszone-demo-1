@@ -1,0 +1,63 @@
+====================================================================
+CROSSZONE DBMS — BAŞKA BİLGİSAYARDA KURULUM VE ÇALIŞTIRMA REHBERİ
+MIS-3301 Database Management Systems | Yaşar University
+====================================================================
+
+PAKET İÇERİĞİ
+-------------
+1. CrossZone_DBMS_Stage3_Implementation-v2.sql
+   -> Tam SQL Server veritabanı betiği (5 tablo, kısıtlar, indeksler,
+      trigger, stored procedure, 4 view, 280 üye, 345 abonelik,
+      120 PT seansı ve 8 otomatik doğrulama testi).
+2. crosszone_ui.py
+   -> Canlı SQL Server Web Yönetim ve Demo Arayüzü (http://127.0.0.1:5050).
+3. setup_db.py
+   -> SQL Server örneğini otomatik bulup CrossZoneDB veritabanını
+      Türkçe karakterler bozulmadan kuran yardımcı Python betiği.
+4. Kurulum_ve_Baslat.bat
+   -> Windows için tek tıkla kurulum + veritabanı oluşturma + siteyi başlatma.
+5. Baslat_UI.bat
+   -> Veritabanı zaten kuruluysa sadece web arayüzünü başlatır (verileri sıfırlamaz).
+6. requirements.txt
+   -> Python bağımlılık listesi (pyodbc).
+
+
+GEREKSİNİMLER (HEDEF BİLGİSAYAR)
+--------------------------------
+1. Python 3.9+ (https://www.python.org/downloads/ — kurarken "Add Python to PATH" işaretli olmalı)
+2. Microsoft SQL Server (Express veya Developer Edition; 2019 / 2022 / 2025 uyumlu)
+   ve Microsoft ODBC Driver 17 veya 18 for SQL Server (SQL Server / SSMS ile birlikte gelir).
+
+
+WINDOWS'TA HIZLI KURULUM (ÖNERİLEN — TEK TIK)
+---------------------------------------------
+1. ZIP dosyasını bir klasöre çıkartın (ör. Masaüstü\CrossZone_DBMS_Package).
+2. İlk kurulum için "Kurulum_ve_Baslat.bat" dosyasına çift tıklayın.
+   - Eksikse "pyodbc" paketini otomatik kurar.
+   - Bilgisayardaki yerel SQL Server örneğini (.\SQLEXPRESS, localhost,
+     .\SQLEXPRESS01 veya LocalDB) otomatik algılayıp CrossZoneDB veritabanını
+     280 üyeyle kurar.
+   - Web arayüzünü başlatıp tarayıcıda http://127.0.0.1:5050 adresini açar.
+3. Daha sonraki açılışlarda mevcut verileriniz silinmeden sadece siteyi açmak için
+   "Baslat_UI.bat" dosyasına çift tıklayın.
+
+
+MANUEL KURULUM (SSMS + TERMİNAL İLE)
+------------------------------------
+1. SQL Server Management Studio (SSMS) ile yerel SQL Server'a bağlanın.
+2. "CrossZone_DBMS_Stage3_Implementation-v2.sql" dosyasını açıp Execute (F5) ile çalıştırın.
+3. Terminalde (PowerShell / CMD) paket klasörüne girip şu komutları çalıştırın:
+     pip install -r requirements.txt
+     python crosszone_ui.py
+4. Tarayıcıda http://127.0.0.1:5050 açılır. Farklı sunucu/şifre kullanıyorsanız
+   sağ üstteki "Bağlantı Ayarları" butonundan değiştirebilirsiniz.
+
+
+MAC / LINUX (DOCKER SQL SERVER) İLE ÇALIŞTIRMA
+----------------------------------------------
+1. SQL Server Docker konteynerinde CrossZone_DBMS_Stage3_Implementation-v2.sql
+   betiğini çalıştırın.
+2. Terminalde:
+     pip3 install pymssql
+     python3 crosszone_ui.py
+3. Bağlantı Ayarları'ndan "Mac Docker (localhost:1433)" hazır ayarını seçin.
